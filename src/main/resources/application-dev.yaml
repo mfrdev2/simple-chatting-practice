@@ -1,0 +1,15 @@
+spring:
+  elasticsearch:
+    uris: http://localhost:9200
+    # username: elastic
+    # password: changeme
+
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5692
+    username: guest
+    password: guest
+    virtual-host: brac-qms
+    listener:
+      simple:
+        acknowledge-mode: auto

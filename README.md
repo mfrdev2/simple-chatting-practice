@@ -14,7 +14,50 @@ A simple real-time chat application where 2 users can chat with each other.
 
 ---
 
-## Prerequisites
+## Running with Docker (Recommended)
+
+> **Requirement:** Docker + Docker Compose installed. That's it — no Java, no Maven, no Elasticsearch, no RabbitMQ needed locally.
+
+```bash
+docker compose up --build
+```
+
+This single command will:
+1. Build the Spring Boot app inside Docker (multi-stage build)
+2. Start **Elasticsearch** and wait until it is healthy
+3. Start **RabbitMQ** and wait until it is healthy
+4. Start the **app** and connect it to both services automatically
+
+| Service | URL |
+|---------|-----|
+| App | http://localhost:8080 |
+| Elasticsearch | http://localhost:9250 |
+| RabbitMQ Management UI | http://localhost:15692 |
+
+To stop everything:
+```bash
+docker compose down
+```
+
+To stop and wipe all saved data (messages, users):
+```bash
+docker compose down -v
+```
+
+### Changing Ports
+
+All ports are defined in the `.env` file at the project root. Edit them if anything conflicts with your local setup:
+
+```env
+APP_PORT=8080
+ES_EXTERNAL_PORT=9250
+RABBITMQ_AMQP_PORT=5692
+RABBITMQ_UI_PORT=15692
+```
+
+---
+
+## Running Locally (Without Docker)
 
 Make sure the following services are running before starting the app:
 
@@ -28,10 +71,6 @@ Make sure the following services are running before starting the app:
 >     username: elastic
 >     password: changeme
 > ```
-
----
-
-## Running the App
 
 ```bash
 mvn spring-boot:run
@@ -216,12 +255,13 @@ client.publish({
 
 ## Quick Start Walkthrough
 
-1. **Start Elasticsearch and RabbitMQ.**
-
-2. **Run the app:**
+1. **Start the whole system:**
    ```bash
-   mvn spring-boot:run
+   docker compose up --build
    ```
+   Wait until you see the app logs saying it started on port `8080`.
+
+2. *(Skip if using Docker — already running.)*
 
 3. **Register two users:**
    ```bash

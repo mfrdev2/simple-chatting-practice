@@ -1,19 +1,20 @@
 package com.practice.simplechat.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class ChatMessageDto {
-
+    @JsonIgnore
     private String messageId;
 
     @NotBlank(message = "senderId must not be blank")
@@ -25,5 +26,8 @@ public class ChatMessageDto {
     @NotBlank(message = "content must not be blank")
     private String content;
 
-    private LocalDateTime timestamp;
+    @JsonIgnore
+    private Instant timestamp;
+    @JsonIgnore
+    private boolean isActive;
 }

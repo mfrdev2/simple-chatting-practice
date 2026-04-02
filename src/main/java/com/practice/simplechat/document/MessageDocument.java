@@ -10,7 +10,7 @@ import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Data
 @Builder
@@ -31,6 +31,9 @@ public class MessageDocument {
     @Field(type = FieldType.Text)
     private String content;
 
-    @Field(type = FieldType.Date, format = DateFormat.date_hour_minute_second_millis)
-    private LocalDateTime timestamp;
+    @Field(type = FieldType.Date, format = DateFormat.date_time)
+    private Instant timestamp;
+
+    @Field(type = FieldType.Boolean)
+    private boolean isActive;
 }

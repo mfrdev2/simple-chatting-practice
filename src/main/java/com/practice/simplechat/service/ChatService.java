@@ -11,7 +11,7 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -30,7 +30,9 @@ public class ChatService {
      * Persists to Elasticsearch, then publishes to RabbitMQ for async delivery.
      */
     public void sendMessage(ChatMessageDto dto) {
-        dto.setTimestamp(LocalDateTime.now());
+        log.info("rabbi-------------01221");
+        dto.setTimestamp(Instant.now());
+        dto.setActive(true);
 
         MessageDocument saved = messageRepository.save(
                 MessageDocument.builder()
@@ -38,6 +40,7 @@ public class ChatService {
                         .receiverId(dto.getReceiverId())
                         .content(dto.getContent())
                         .timestamp(dto.getTimestamp())
+                        .isActive(dto.isActive())
                         .build()
         );
         dto.setMessageId(saved.getId());
@@ -85,6 +88,7 @@ public class ChatService {
                 .receiverId(doc.getReceiverId())
                 .content(doc.getContent())
                 .timestamp(doc.getTimestamp())
+                .isActive(doc.isActive())
                 .build();
     }
 }

@@ -1,24 +1,16 @@
+server:
+  port: 8084
 spring:
   application:
-    name: simple-chatting-practice-1
+    name: simple-chatting-practice-2
 
-  elasticsearch:
-    uris: http://localhost:9200
-    # username: elastic
-    # password: changeme
-
-  rabbitmq:
-    host: localhost
-    port: 5672
-    username: guest
-    password: guest
-    virtual-host: /
-    listener:
-      simple:
-        acknowledge-mode: auto
-
-server:
-  port: 8080
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
 
 logging:
   level:
