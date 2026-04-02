@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: simple-chatting-practice-1
+
+  elasticsearch:
+    uris: http://localhost:9200
+    # username: elastic
+    # password: changeme
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+    listener:
+      simple:
+        acknowledge-mode: auto
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.practice.simplechat: DEBUG
+    org.springframework.amqp: INFO
+    org.springframework.data.elasticsearch: INFO
